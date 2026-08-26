@@ -27,22 +27,23 @@ A full-stack health chatbot application with a Flask backend and React frontend,
 ## Project Structure
 healthsense/
 ├── backend/
-│ ├── app.py # App factory and entry point
-│ ├── config.py # Configuration (env-based)
-│ ├── extensions.py # Flask extensions (db, etc.)
-│ ├── models/ # Database models
-│ ├── routes/
-│ │ ├── auth.py # Authentication routes
-│ │ ├── chat.py # Chat routes
-│ │ └── history.py # Conversation history routes
-│ └── utils/
-├── frontend/ # React + Vite app
+│   ├── app.py           # App factory and entry point
+│   ├── config.py        # Configuration (env-based)
+│   ├── extensions.py    # Flask extensions (db, etc.)
+│   ├── models/          # Database models
+│   ├── routes/
+│   │   ├── auth.py      # Authentication routes
+│   │   ├── chat.py      # Chat routes
+│   │   └── history.py   # Conversation history routes
+│   └── utils/
+├── frontend/             # React + Vite app
 ├── database/
-│ └── schema.sql # Database schema
+│   └── schema.sql        # Database schema
 └── docs/
-├── project_abstract.pdf
-├── er_diagram.pdf
-└── relational_schema.pdf
+    ├── project_abstract.pdf
+    ├── er_diagram.pdf
+    └── relational_schema.pdf
+
 
 
 ## Getting Started
