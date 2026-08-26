@@ -25,6 +25,8 @@ A full-stack health chatbot application with a Flask backend and React frontend,
 - RESTful API architecture with modular route blueprints
 
 ## Project Structure
+
+```
 healthsense/
 ├── backend/
 │   ├── app.py           # App factory and entry point
@@ -43,9 +45,7 @@ healthsense/
     ├── project_abstract.pdf
     ├── er_diagram.pdf
     └── relational_schema.pdf
-
-
-
+```
 ## Getting Started
 
 ### Prerequisites
