@@ -1,56 +1,107 @@
-# HealthBot
+# HealthSense
 
-A full-stack health chatbot with a Flask + MySQL backend and a React + Vite frontend, featuring user authentication, real-time chat, and conversation history.
+A full-stack health chatbot application with a Flask backend and React frontend, featuring user authentication, real-time chat, and conversation history tracking.
 
 ## Tech Stack
 
-**Backend:** Flask, SQLAlchemy, MySQL (PyMySQL), JWT auth, NLTK
-**Frontend:** React, Vite
+**Backend**
+- Flask
+- Flask-SQLAlchemy + MySQL (via PyMySQL)
+- Flask-CORS
+- JWT authentication (PyJWT)
+- NLTK for natural language processing and intent recognition
+- Cryptography for secure data handling
+
+**Frontend**
+- React
+- Vite
+
+## Features
+
+- Secure user authentication with JWT
+- Real-time conversational chat interface
+- Persistent conversation history per user
+- Symptom-based query handling using NLP
+- RESTful API architecture with modular route blueprints
 
 ## Project Structure
-
-healthbot/
-├── backend/ # Flask API (auth, chat, history routes)
+healthsense/
+├── backend/
+│ ├── app.py # App factory and entry point
+│ ├── config.py # Configuration (env-based)
+│ ├── extensions.py # Flask extensions (db, etc.)
+│ ├── models/ # Database models
+│ ├── routes/
+│ │ ├── auth.py # Authentication routes
+│ │ ├── chat.py # Chat routes
+│ │ └── history.py # Conversation history routes
+│ └── utils/
 ├── frontend/ # React + Vite app
-├── database/ # schema.sql
-└── docs/ # Project abstract, ER diagram, schema
+├── database/
+│ └── schema.sql # Database schema
+└── docs/
+├── project_abstract.pdf
+├── er_diagram.pdf
+└── relational_schema.pdf
 
 
-## Setup
+## Getting Started
 
-**Backend**
+### Prerequisites
+
+- Python 3.12+
+- Node.js
+- MySQL
+
+### Backend Setup
+
+1. Navigate to the backend folder:
 ```bash
-cd backend
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
+   cd backend
 ```
-Create a `.env` in `backend/`:
+2. Create a virtual environment and install dependencies:
+```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   pip install -r requirements.txt
+```
+3. Create a `.env` file in the `backend/` folder with the following variables:
 MYSQL_HOST=localhost
 MYSQL_USER=root
 MYSQL_PASSWORD=your_password
-MYSQL_DB=healthbot_db
+MYSQL_DB=healthsense_db
 SECRET_KEY=your_secret_key
 JWT_SECRET=your_jwt_secret
 
+4. Run the backend:
 ```bash
-python app.py   # runs on localhost:5000
+   python app.py
 ```
+   The API will be available at `http://localhost:5000`.
 
-**Frontend**
+### Frontend Setup
+
+1. Navigate to the frontend folder and install dependencies:
 ```bash
-cd frontend
-npm install && npm run dev   # runs on localhost:5173
+   cd frontend
+   npm install
+   npm run dev
 ```
+   The app will be available at `http://localhost:5173`.
 
-## API Routes
+## API Overview
 
-| Prefix | Description |
+| Route Prefix | Description |
 |---|---|
-| `/api/auth` | Register / login |
-| `/api/chat` | Chat messages |
-| `/api/history` | Conversation history |
+| `/api/auth` | User registration and login |
+| `/api/chat` | Send and receive chatbot messages |
+| `/api/history` | Retrieve past conversation history |
 
-## Docs
+## Database
+
+The application uses MySQL with SQLAlchemy as the ORM. See `database/schema.sql` for the full schema, and refer to the ER diagram and relational schema documents below for a visual overview.
+
+## Documentation
 
 - [Project Abstract](./docs/project_abstract.pdf)
 - [ER Diagram](./docs/er_diagram.pdf)
